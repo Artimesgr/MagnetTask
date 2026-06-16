@@ -1,97 +1,244 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+🚀 MagnetTask
 
-# Getting Started
+A React Native interview project that demonstrates authentication, friends management, reusable UI components, state management, form validation, testing, and end-to-end user flows.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+⸻
 
-## Step 1: Start Metro
+📱 Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+🔐 Authentication
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Login screen
+- Email and password validation using Zod
+- API integration with ReqRes
+- Loading and error states
+- Navigation after successful login
 
-```sh
-# Using npm
-npm start
+👥 Friends Screen
 
-# OR using Yarn
-yarn start
-```
+- Friends list
+- Search functionality
+- VIP filtering
+- Dynamic tab filtering
+- Empty states
 
-## Step 2: Build and run your app
+🎨 UI Components
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Reusable component architecture including:
 
-### Android
+- AppBar
+- Avatar
+- SearchBar
+- ListItem
+- Button
+- Input
+- SegmentedTabs
 
-```sh
-# Using npm
-npm run android
+🗄️ State Management
 
-# OR using Yarn
-yarn android
-```
+- Redux Toolkit
+- React Query
 
-### iOS
+📝 Form Handling
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- React Hook Form
+- Zod Validation
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+⸻
 
-```sh
-bundle install
-```
+🏗️ Project Structure
 
-Then, and every time you update your native dependencies, run:
+app/
+├── components/
+│ ├── atom/
+│ ├── molecule/
+│ ├── organism/
+│ └── layout/
+├── features/
+│ ├── auth/
+│ └── friends/
+├── navigation/
+├── services/
+├── hooks/
+├── theme/
+└── utils/
 
-```sh
-bundle exec pod install
-```
+⸻
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+🛠️ Tech Stack
 
-```sh
-# Using npm
-npm run ios
+Technology Purpose
+React Native Mobile Application
+TypeScript Type Safety
+Redux Toolkit Global State Management
+React Query Server State Management
+React Hook Form Form Management
+Zod Validation
+Jest Unit Testing
+React Native Testing Library Component Testing
+Detox End-to-End Testing
 
-# OR using Yarn
-yarn ios
-```
+⸻
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+⚙️ Project Setup
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Prerequisites
 
-## Step 3: Modify your app
+Make sure the following are installed:
 
-Now that you have successfully run the app, let's make changes!
+- Node.js (LTS recommended)
+- pnpm
+- Xcode
+- CocoaPods
+- Android Studio
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Install Dependencies
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+pnpm install
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+⸻
 
-## Congratulations! :tada:
+▶️ Running the Application
 
-You've successfully run and modified your React Native App. :partying_face:
+Start Metro
 
-### Now what?
+pnpm start
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Run on iOS
 
-# Troubleshooting
+Install CocoaPods dependencies:
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+cd ios
+pod install
+cd ..
 
-# Learn More
+Run the application:
 
-To learn more about React Native, take a look at the following resources:
+pnpm ios
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Run on Android
+
+pnpm android
+
+⸻
+
+🧪 Testing
+
+Unit Tests
+
+Implemented tests for:
+
+- loginSchema
+- friendsFilters
+- createFilteredTabs
+- Avatar
+
+Run all tests:
+
+pnpm test
+
+Run a specific test suite:
+
+pnpm test loginSchema
+pnpm test friendsFilters
+pnpm test createFilteredTabs
+pnpm test Avatar
+
+⸻
+
+🚀 End-to-End Tests
+
+Implemented using Detox.
+
+Covered User Flow
+
+- Launch application
+- Enter credentials
+- Submit login form
+- Navigate to Friends screen
+
+Build E2E Application
+
+pnpm detox build --configuration ios.sim.debug
+
+Run E2E Tests
+
+pnpm detox test --configuration ios.sim.debug
+
+⸻
+
+🏛️ Architectural Decisions
+
+Feature-Based Architecture
+
+Business logic is organized by feature (auth, friends) rather than by file type. This improves scalability, maintainability, and separation of concerns.
+
+Component Architecture
+
+UI components are organized using a layered structure:
+
+- Atom
+- Molecule
+- Organism
+- Layout
+
+This encourages component reusability and consistent UI patterns across the application.
+
+State Management
+
+- Redux Toolkit is used for global application state management.
+- React Query is used for API requests, caching, and server-state management.
+
+Form Management
+
+React Hook Form and Zod are used together to provide:
+
+- Type-safe validation
+- Better performance
+- Clean separation of validation rules
+- Improved developer experience
+
+Testing Strategy
+
+The project includes multiple levels of testing:
+
+Unit Tests
+
+Focused on:
+
+- Validation logic
+- Filtering logic
+- Utility functions
+- Reusable UI components
+
+End-to-End Tests
+
+Detox is used to validate the critical user journey and ensure the application behaves correctly from a real user’s perspective.
+
+⸻
+
+📌 Assumptions
+
+- ReqRes is used as the authentication provider for the interview task.
+- The login flow uses the test credentials provided by ReqRes.
+- The focus of the task is frontend architecture, maintainability, user experience, and testing.
+- iOS Detox E2E testing is fully configured and verified.
+- Android E2E testing can be configured if required.
+
+⸻
+
+✅ Submission Checklist
+
+- Complete source code included
+- Project setup instructions included
+- Application run instructions included
+- Unit test instructions included
+- E2E test instructions included
+- Architectural decisions documented
+- Assumptions documented
+
+⸻
+
+👨‍💻 Author
+
+Artimes Gerami
